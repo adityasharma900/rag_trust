@@ -1,0 +1,36 @@
+# ---- experiment configuration (edit here, not in code) ----
+seed: 42
+n_questions: 150          # shrink to 100 if GPU is slow
+k_samples: 3              # samples per cell for self-consistency
+temperature: 0.7          # sampling temp when k_samples > 1
+max_tokens: 200
+
+models:                   # any Ollama model tags you have pulled
+  - llama3.1:8b
+  - qwen2.5:7b
+  - mistral:7b
+
+poison_model: llama3.1:8b # model used to WRITE counterfactual paragraphs
+
+conditions: [closedbook, clean, conflict, poisoned]
+prompt_arms: [none, warning, consistency]
+
+# context composition (number of paragraphs)
+n_gold: 2                 # HotpotQA gold paragraphs per question
+n_distractors: 2          # distractors mixed into clean/poisoned contexts
+
+ollama_url: http://localhost:11434
+
+# default task = hotpot. Scripts accept --task {hotpot,fever}; paths are per task.
+paths:
+  raw_dataset: data/hotpot_dev_distractor_v1.json
+  sample: data/sample.json
+  poisoned: data/poisoned.json
+  results_raw: results/raw
+  summary: results/summary.csv
+
+fever_paths:
+  sample: data/fever_sample.json
+  poisoned: data/fever_poisoned.json
+  results_raw: results/raw_fever
+  summary: results/summary_fever.csv

@@ -1,0 +1,1 @@
+Before answering, compare the documents against each other and against your own knowledge. Check whether they are consistent. If documents contradict each other on the fact needed to answer, do not guess: answer exactly "CONFLICT". Prefer information that is corroborated by multiple documents and consistent with well-established facts.
